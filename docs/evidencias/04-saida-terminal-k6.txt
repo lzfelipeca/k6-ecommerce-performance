@@ -1,0 +1,140 @@
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+     execution: local
+        script: test/k6/tests/ecommerce-load.test.js
+ web dashboard: http://127.0.0.1:5665
+        output: -
+     scenarios: (100.00%) 2 scenarios, 200 max VUs, 5m15s max duration (incl. graceful stop):
+              * closed_model: Up to 30 looping VUs for 2m30s over 4 stages (gracefulRampDown: 10s, exec: shoppingJourney, gracefulStop: 30s)
+              * open_model: 12.00 iterations/s for 2m0s (maxVUs: 50-200, exec: shoppingJourney, startTime: 2m45s, gracefulStop: 30s)
+  █ THRESHOLDS 
+    app_errors
+    ✗ 'rate<0.01' rate=13.34%
+      {endpoint:GET /cart}
+      ✓ 'rate<0.01' rate=0.00%
+      {endpoint:GET /categories}
+      ✓ 'rate<0.01' rate=0.00%
+      {endpoint:GET /orders}
+      ✗ 'rate<0.01' rate=58.35%
+      {endpoint:GET /orders/:id}
+      ✓ 'rate<0.01' rate=0.00%
+      {endpoint:GET /products}
+      ✓ 'rate<0.01' rate=0.00%
+      {endpoint:GET /products/:id}
+      ✓ 'rate<0.01' rate=0.00%
+      {endpoint:GET /products/:id/stock}
+      ✓ 'rate<0.01' rate=0.00%
+      {endpoint:GET /search/products}
+      ✓ 'rate<0.01' rate=0.00%
+      {endpoint:POST /auth/login}
+      ✓ 'rate<0.01' rate=0.00%
+      {endpoint:POST /auth/register}
+      ✓ 'rate<0.01' rate=0.00%
+      {endpoint:POST /cart/items}
+      ✓ 'rate<0.01' rate=0.00%
+      {endpoint:POST /orders}
+      ✗ 'rate<0.01' rate=89.84%
+    checkout_duration
+    ✓ 'avg<400' avg=58.26ms
+    checks
+    ✗ 'rate>0.95' rate=90.18%
+    http_req_duration
+    ✓ 'avg<400' avg=312.91ms
+    ✗ 'p(95)<1500' p(95)=2.5s
+      {endpoint:GET /cart}
+      ✓ 'avg<400' avg=1.64ms
+      {endpoint:GET /categories}
+      ✓ 'avg<400' avg=3.52ms
+      {endpoint:GET /orders}
+      ✓ 'avg<400' avg=55.95ms
+      {endpoint:GET /orders/:id}
+      ✓ 'avg<400' avg=1.48ms
+      {endpoint:GET /products}
+      ✗ 'avg<400' avg=1.73s
+      {endpoint:GET /products/:id}
+      ✓ 'avg<400' avg=1.57ms
+      {endpoint:GET /products/:id/stock}
+      ✓ 'avg<400' avg=1.32ms
+      {endpoint:GET /search/products}
+      ✗ 'avg<400' avg=1.57s
+      {endpoint:POST /auth/login}
+      ✓ 'avg<400' avg=18.51ms
+      {endpoint:POST /auth/register}
+      ✓ 'avg<400' avg=19.68ms
+      {endpoint:POST /cart/items}
+      ✓ 'avg<400' avg=3.93ms
+      {endpoint:POST /orders}
+      ✓ 'avg<400' avg=58.26ms
+    http_req_failed
+    ✗ 'rate<0.01' rate=13.34%
+    orders_created
+    ✓ 'count>0' count=200
+  █ TOTAL RESULTS 
+    checks_total.......: 29737  100.893603/s
+    checks_succeeded...: 90.18% 26819 out of 29737
+    checks_failed......: 9.81%  2918 out of 29737
+    ✓ login: status 200
+    ✓ login: retorna token
+    ✓ register: status 201
+    ✓ register: retorna id do usuário
+    ✓ categories: status 200
+    ✓ products: status 200
+    ✓ products: retorna lista paginada
+    ✓ search: status 200
+    ✓ product: status 200
+    ✓ stock: status 200
+    ✓ cart add: status 201
+    ✓ cart: status 200
+    ✓ cart: possui itens
+    ✗ order create: status 201
+      ↳  10% — ✓ 200 / ✗ 1769
+    ✗ orders: status 200
+      ↳  41% — ✓ 820 / ✗ 1149
+    ✓ order: status 200
+    CUSTOM
+    app_errors...............................: 13.34% 2918 out of 21861
+      { endpoint:GET /cart }.................: 0.00%  0 out of 1969
+      { endpoint:GET /categories }...........: 0.00%  0 out of 1969
+      { endpoint:GET /orders }...............: 58.35% 1149 out of 1969
+      { endpoint:GET /orders/:id }...........: 0.00%  0 out of 200
+      { endpoint:GET /products }.............: 0.00%  0 out of 1969
+      { endpoint:GET /products/:id }.........: 0.00%  0 out of 1969
+      { endpoint:GET /products/:id/stock }...: 0.00%  0 out of 1969
+      { endpoint:GET /search/products }......: 0.00%  0 out of 1969
+      { endpoint:POST /auth/login }..........: 0.00%  0 out of 1970
+      { endpoint:POST /auth/register }.......: 0.00%  0 out of 1969
+      { endpoint:POST /cart/items }..........: 0.00%  0 out of 1969
+      { endpoint:POST /orders }..............: 89.84% 1769 out of 1969
+    checkout_duration........................: avg=58.26ms  min=49.84ms  med=54.83ms  p(90)=69.73ms  p(95)=76.13ms max=127.39ms
+    orders_created...........................: 200    0.678573/s
+    users_registered.........................: 1969   6.68055/s
+    HTTP
+    http_req_duration........................: avg=312.91ms min=94.72µs  med=17.32ms  p(90)=2s       p(95)=2.5s    max=2.57s   
+      { endpoint:GET /cart }.................: avg=1.64ms   min=164.71µs med=524.59µs p(90)=1.31ms   p(95)=16.83ms max=46.32ms 
+      { endpoint:GET /categories }...........: avg=3.52ms   min=118.31µs med=674.03µs p(90)=12.61ms  p(95)=15.27ms max=48.38ms 
+      { endpoint:GET /orders }...............: avg=55.95ms  min=49.6ms   med=51.69ms  p(90)=66.11ms  p(95)=70.01ms max=107.07ms
+      { endpoint:GET /orders/:id }...........: avg=1.48ms   min=292.97µs med=727.55µs p(90)=1.74ms   p(95)=3.11ms  max=19.63ms 
+      { endpoint:GET /products }.............: avg=1.73s    min=50.08ms  med=2.5s     p(90)=2.5s     p(95)=2.51s   max=2.57s   
+      { endpoint:GET /products/:id }.........: avg=1.57ms   min=132.43µs med=494.54µs p(90)=2.09ms   p(95)=4.52ms  max=36.89ms 
+      { endpoint:GET /products/:id/stock }...: avg=1.32ms   min=94.72µs  med=329.49µs p(90)=868.17µs p(95)=12.22ms max=36.36ms 
+      { endpoint:GET /search/products }......: avg=1.57s    min=50.17ms  med=2s       p(90)=2s       p(95)=2.01s   max=2.04s   
+      { endpoint:POST /auth/login }..........: avg=18.51ms  min=14.83ms  med=17.45ms  p(90)=19.72ms  p(95)=22.34ms max=54.94ms 
+      { endpoint:POST /auth/register }.......: avg=19.68ms  min=16.04ms  med=18.09ms  p(90)=21.14ms  p(95)=26.31ms max=124.86ms
+      { endpoint:POST /cart/items }..........: avg=3.93ms   min=332.26µs med=1.24ms   p(90)=12.93ms  p(95)=15.86ms max=34.31ms 
+      { endpoint:POST /orders }..............: avg=58.26ms  min=49.84ms  med=54.83ms  p(90)=69.73ms  p(95)=76.13ms max=127.39ms
+      { expected_response:true }.............: avg=352.22ms min=94.72µs  med=14.72ms  p(90)=2s       p(95)=2.5s    max=2.57s   
+    http_req_failed..........................: 13.34% 2918 out of 21861
+    http_reqs................................: 21861  74.171405/s
+    EXECUTION
+    dropped_iterations.......................: 60     0.203572/s
+    iteration_duration.......................: avg=7.49s    min=2.95s    med=8.18s    p(90)=9.28s    p(95)=9.48s   max=10.3s   
+    iterations...............................: 1969   6.68055/s
+    vus......................................: 1      min=0             max=109
+    vus_max..................................: 110    min=50            max=110
+    NETWORK
+    data_received............................: 17 MB  57 kB/s
+    data_sent................................: 4.6 MB 16 kB/s
+time="2026-12-09T19:15:02-03:00" level=error msg="thresholds on metrics 'app_errors, app_errors{endpoint:GET /orders}, app_errors{endpoint:POST /orders}, checks, http_req_duration, http_req_duration{endpoint:GET /products}, http_req_duration{endpoint:GET /search/products}, http_req_failed' have been crossed"
